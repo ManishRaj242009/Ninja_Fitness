@@ -1,0 +1,267 @@
+ * {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f5f2;
+  color: #1f2933;
+  margin: 0;
+  line-height: 1.5;
+}
+
+header {
+  background: #2e7d32;
+  color: white;
+  text-align: center;
+  padding: 20px 12px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+}
+
+header p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 12px 40px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #2e7d32;
+}
+
+label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #c4ccd4;
+  border-radius: 6px;
+}
+
+button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 15px;
+  border-radius: 6px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1b5e20;
+}
+
+button.secondary {
+  background: #607d8b;
+}
+
+button.secondary:hover {
+  background: #455a64;
+}
+
+button.danger {
+  background: #c62828;
+}
+
+button.danger:hover {
+  background: #8e0000;
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  color: #c62828;
+  font-size: 14px;
+  min-height: 18px;
+  margin: 8px 0 0;
+}
+
+/* Goal and dashboard */
+.goal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+
+.goal-row label {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.goal-row input {
+  flex: 1;
+  min-width: 100px;
+}
+
+.goal-row button {
+  margin-top: 0;
+}
+
+.progress {
+  background: #e0e6e2;
+  border-radius: 20px;
+  height: 18px;
+  overflow: hidden;
+  margin: 8px 0 16px;
+}
+
+.progress-fill {
+  background: #43a047;
+  height: 100%;
+  width: 0;
+  transition: width 0.4s ease;
+}
+
+.progress-fill.done {
+  background: #f9a825;
+}
+
+.totals {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.totals div {
+  flex: 1;
+  background: #e8f5e9;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.totals span {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.totals small {
+  color: #52606d;
+}
+
+#chart {
+  width: 100%;
+  height: auto;
+}
+
+/* Smart alerts */
+#alerts {
+  margin-bottom: 16px;
+}
+
+.alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  border-left: 5px solid;
+}
+
+.alert.warning {
+  background: #fff8e1;
+  border-color: #f9a825;
+}
+
+.alert.info {
+  background: #e3f2fd;
+  border-color: #1e88e5;
+}
+
+.alert.success {
+  background: #e8f5e9;
+  border-color: #43a047;
+}
+
+/* Filters */
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filters label {
+  margin: 4px 0 0;
+}
+
+.filters button {
+  margin-top: 0;
+  grid-column: span 2;
+}
+
+/* History list */
+#historyList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#historyList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #e0e6e2;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.entry-info strong {
+  display: block;
+}
+
+.entry-info span {
+  color: #52606d;
+  font-size: 14px;
+}
+
+.entry-actions button {
+  margin-top: 0;
+  margin-left: 4px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* Larger screens */
+@media (min-width: 600px) {
+  .filters {
+    grid-template-columns: 2fr 1.5fr 0.5fr 1fr 0.5fr 1fr auto;
+    align-items: center;
+  }
+
+  .filters button {
+    grid-column: auto;
+  }
+}                           Amount
