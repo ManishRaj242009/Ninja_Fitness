@@ -1,104 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FitStreak - Activity Tracker</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninja Fitness</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>FitStreak</h1>
-    <p>Track your activity, hit your weekly goal.</p>
-  </header>
+<header>
+  <h1>Ninja Fitness</h1>
+  <p>Train daily. Earn your belt.</p>
+  <div class="ring" id="ring"><div><strong id="percent">0%</strong><span id="belt">White belt</span></div></div>
+  <p id="goalText"></p>
+</header>
 
-  <main>
-    <!-- Smart alerts (feature 6) -->
-    <section id="alerts" aria-live="polite"></section>
+<main>
+  <section id="alerts" aria-live="polite"></section>
 
-    <!-- Goal and dashboard (feature 5) -->
-    <section class="card" id="dashboard">
-      <h2>Dashboard</h2>
-      <div class="goal-row">
-        <label for="goalInput">Weekly goal (active minutes)</label>
-        <input type="number" id="goalInput" min="1" value="150">
-        <button id="saveGoalBtn" type="button">Set goal</button>
-      </div>
+  <section class="stats wide">
+    <div><strong id="weekMin">0</strong>minutes, last 7 days</div>
+    <div><strong id="activeDays">0</strong>active days, last 7</div>
+    <div><strong id="streak">0</strong>day streak</div>
+  </section>
 
-      <p id="goalText">0 of 150 minutes this week</p>
-      <div class="progress"><div id="progressBar" class="progress-fill"></div></div>
+  <section class="card">
+    <h2 id="formTitle">Log training</h2>
+    <form id="form" novalidate>
+      <label>Date <input type="date" id="date"></label>
+      <label>Activity <select id="activity"><option value="">Choose one</option></select></label>
+      <label>Minutes <input type="number" id="minutes" inputmode="numeric"></label>
+      <label>Energy after (1 to 5) <input type="number" id="energy" inputmode="numeric"></label>
+      <p id="error" role="alert"></p>
+      <button id="submitBtn">Add entry</button>
+      <button type="button" id="cancel" class="ghost" hidden>Cancel edit</button>
+    </form>
+  </section>
 
-      <div class="totals">
-        <div><span id="totalMinutes">0</span><small>Total minutes</small></div>
-        <div><span id="totalEntries">0</span><small>Entries</small></div>
-        <div><span id="avgEnergy">0</span><small>Avg energy</small></div>
-      </div>
+  <section class="card">
+    <h2>Last 7 days by activity</h2>
+    <div id="chart"></div>
+    <label>Weekly goal in minutes <input type="number" id="goal"></label>
+    <button type="button" id="saveGoal">Set goal</button>
+  </section>
 
-      <canvas id="chart" width="600" height="260"></canvas>
-    </section>
-
-    <!-- Add or edit an entry (features 1 and 3) -->
-    <section class="card">
-      <h2 id="formTitle">Add activity</h2>
-      <form id="entryForm" novalidate>
-        <input type="hidden" id="editId">
-
-        <label for="date">Date</label>
-        <input type="date" id="date">
-
-        <label for="activity">Activity</label>
-        <select id="activity">
-          <option value="">Choose activity</option>
-          <option>Running</option>
-          <option>Walking</option>
-          <option>Cycling</option>
-          <option>Yoga</option>
-          <option>Gym</option>
-          <option>Swimming</option>
-          <option>Other</option>
-        </select>
-
-        <label for="minutes">Minutes</label>
-        <input type="number" id="minutes" min="1" placeholder="e.g. 30">
-
-        <label for="energy">Energy after (1 to 5)</label>
-        <input type="number" id="energy" min="1" max="5" placeholder="e.g. 4">
-
-        <p id="formError" class="error"></p>
-
-        <button type="submit" id="submitBtn">Add entry</button>
-        <button type="button" id="cancelEditBtn" class="secondary hidden">Cancel edit</button>
-      </form>
-    </section>
-
-    <!-- History with filter and search (features 2 and 4) -->
-    <section class="card">
-      <h2>History</h2>
-
-      <div class="filters">
-        <input type="text" id="searchBox" placeholder="Search activity">
-        <select id="filterType">
-          <option value="">All activities</option>
-          <option>Running</option>
-          <option>Walking</option>
-          <option>Cycling</option>
-          <option>Yoga</option>
-          <option>Gym</option>
-          <option>Swimming</option>
-          <option>Other</option>
-        </select>
-        <label for="fromDate">From</label>
-        <input type="date" id="fromDate">
-        <label for="toDate">To</label>
-        <input type="date" id="toDate">
-        <button type="button" id="clearFiltersBtn" class="secondary">Clear filters</button>
-      </div>
-
-      <ul id="historyList"></ul>
-      <p id="emptyMsg" class="hidden">No entries to show yet.</p>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
+  <section class="card wide">
+    <h2>History</h2>
+    <div class="filters">
+      <label>Activity <select id="fType"><option value="">All</option></select></label>
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+    </div>
+    <button type="button" id="clear" class="ghost">Clear filters</button>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
