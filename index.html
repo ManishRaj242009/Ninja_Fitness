@@ -1,59 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ninja Fitness</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <h1>Ninja Fitness</h1>
-  <p>Train daily. Earn your belt.</p>
-  <div class="ring" id="ring"><div><strong id="percent">0%</strong><span id="belt">White belt</span></div></div>
-  <p id="goalText"></p>
-</header>
-
-<main>
-  <section id="alerts" aria-live="polite"></section>
-
-  <section class="stats wide">
-    <div><strong id="weekMin">0</strong>minutes, last 7 days</div>
-    <div><strong id="activeDays">0</strong>active days, last 7</div>
-    <div><strong id="streak">0</strong>day streak</div>
-  </section>
-
-  <section class="card">
-    <h2 id="formTitle">Log training</h2>
-    <form id="form" novalidate>
-      <label>Date <input type="date" id="date"></label>
-      <label>Activity <select id="activity"><option value="">Choose one</option></select></label>
-      <label>Minutes <input type="number" id="minutes" inputmode="numeric"></label>
-      <label>Energy after (1 to 5) <input type="number" id="energy" inputmode="numeric"></label>
-      <p id="error" role="alert"></p>
-      <button id="submitBtn">Add entry</button>
-      <button type="button" id="cancel" class="ghost" hidden>Cancel edit</button>
-    </form>
-  </section>
-
-  <section class="card">
-    <h2>Last 7 days by activity</h2>
-    <div id="chart"></div>
-    <label>Weekly goal in minutes <input type="number" id="goal"></label>
-    <button type="button" id="saveGoal">Set goal</button>
-  </section>
-
-  <section class="card wide">
-    <h2>History</h2>
-    <div class="filters">
-      <label>Activity <select id="fType"><option value="">All</option></select></label>
-      <label>From <input type="date" id="from"></label>
-      <label>To <input type="date" id="to"></label>
-    </div>
-    <button type="button" id="clear" class="ghost">Clear filters</button>
-    <ul id="list"></ul>
-  </section>
-</main>
-<script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#060a13" />
+    <title>FITSTREAK — Consistency Creates Strength</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
